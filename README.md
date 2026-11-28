@@ -67,6 +67,8 @@ npm run build
 
 Le dossier `dist/` peut être hébergé sur n'importe quel hébergeur statique en HTTPS. Depuis le navigateur, l'app s'installe comme une application : « Sur l'écran d'accueil » (iPhone, Safari), « Installer l'application » (Android, Chrome), « Ajouter au Dock » (Mac, Safari).
 
+Dès la première ouverture, toute l'application est enregistrée sur l'appareil : elle continue de fonctionner même si le serveur qui l'héberge est éteint (la musique nécessite simplement une connexion internet). Les mises à jour sont récupérées automatiquement quand le serveur est de nouveau joignable.
+
 Il est recommandé d'ajouter ces en-têtes HTTP chez l'hébergeur :
 
 ```

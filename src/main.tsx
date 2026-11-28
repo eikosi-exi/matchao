@@ -14,7 +14,7 @@ createRoot(document.getElementById('root')!).render(
 
 // Service worker : uniquement pour la version web installable (PWA), pas dans les apps natives.
 const isNativeShell = 'Capacitor' in window || location.protocol === 'app:';
-if (import.meta.env.PROD && 'serviceWorker' in navigator && location.protocol === 'https:' && !isNativeShell) {
+if (import.meta.env.PROD && 'serviceWorker' in navigator && window.isSecureContext && !isNativeShell) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
       /* hors ligne non disponible, l'app fonctionne quand même */
