@@ -1,0 +1,40 @@
+# Dépendances
+node_modules/
+
+# Builds
+dist/
+release/
+*.tsbuildinfo
+
+# Natif
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/release/
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Signature et secrets (ne jamais versionner)
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.pem
+
+# Outils locaux / tests
+.vscode/
+.idea/
+coverage/
+tmp/
+*.log
+
+# Système
+.DS_Store
+Thumbs.db
