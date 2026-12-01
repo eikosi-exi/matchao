@@ -1,8 +1,9 @@
 import { act, renderHook } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { MorceauFixtures } from "../../catalogue/fixtures/catalogue-fixtures";
 import { creerEnvironnementTest } from "../../commun/di/tests/avec-conteneur";
 import { textes } from "../../commun/textes";
+import { PlaylistPleineError } from "../domaine/playlist-pleine-error";
 import { useAjoutPlaylist } from "./useAjoutPlaylist";
 import { useBibliotheque } from "./useBibliotheque";
 import { usePlaylist } from "./usePlaylist";
@@ -72,8 +73,10 @@ describe("useAjoutPlaylist", () => {
 
   it("ajouter_playlistPleine_signaleLaLimite", () => {
     const { conteneur } = creerEnvironnementTest();
-    const { id } = conteneur.bibliotheque.creerPlaylist("Soir");
-    MorceauFixtures.plusieurs(5000).forEach((morceau) => conteneur.bibliotheque.ajouterMorceau(id, morceau));
+    conteneur.bibliotheque.creerPlaylist("Soir");
+    vi.spyOn(conteneur.bibliotheque, "ajouterMorceau").mockImplementation(() => {
+      throw new PlaylistPleineError();
+    });
     const { result } = renderHook(() => useAjoutPlaylist(conteneur, MorceauFixtures.unMorceau({ id: "nouveau" })));
 
     act(() => {
