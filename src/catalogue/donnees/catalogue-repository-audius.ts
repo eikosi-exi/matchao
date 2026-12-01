@@ -1,4 +1,4 @@
-import type { Artiste } from "../domaine/artiste";
+import { aDesMorceaux, type Artiste } from "../domaine/artiste";
 import { CatalogueIndisponibleError } from "../domaine/catalogue-indisponible-error";
 import { ElementIntrouvableError } from "../domaine/element-introuvable-error";
 import type { Genre } from "../domaine/genre";
@@ -43,7 +43,7 @@ export class CatalogueRepositoryAudius implements CatalogueRepository {
   async rechercherArtistes(recherche: string, signal: AbortSignal): Promise<readonly Artiste[]> {
     if (estRechercheVide(recherche)) return [];
     const parametres = { query: normaliserRecherche(recherche), limit: NOMBRE_ARTISTES_RECHERCHE };
-    return lireListe(await this.obtenir("/users/search", parametres, signal), convertirArtiste);
+    return lireListe(await this.obtenir("/users/search", parametres, signal), convertirArtiste).filter(aDesMorceaux);
   }
 
   async listerTendances(genre: Genre | undefined, signal: AbortSignal): Promise<readonly Morceau[]> {

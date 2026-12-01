@@ -10,3 +10,5 @@ export type Artiste = Readonly<{
 }>;
 
 export const choisirPhotoGrande = (artiste: Artiste): string | undefined => artiste.photoGrande ?? artiste.photo;
+
+export const aDesMorceaux = (artiste: Artiste): boolean => artiste.nombreMorceaux > 0;

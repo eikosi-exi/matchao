@@ -4,10 +4,20 @@
   box-sizing: border-box;
 }
 
+* {
+  touch-action: manipulation;
+}
+
 html,
 body {
   margin: 0;
   background-color: var(--couleur-fond);
+  overscroll-behavior: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -36,14 +46,33 @@ a {
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  a:hover {
+    text-decoration: underline;
+  }
 }
 
 button,
 input {
   font: inherit;
   color: inherit;
+}
+
+input.texte-corps {
+  font-size: 1rem;
+}
+
+@media (display-mode: standalone) {
+  body {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input {
+    -webkit-user-select: text;
+    user-select: text;
+  }
 }
 
 button {
@@ -151,6 +180,7 @@ img {
 }
 
 .etagere {
+  overscroll-behavior-x: contain;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: var(--largeur-carte-etagere);

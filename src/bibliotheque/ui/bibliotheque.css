@@ -87,8 +87,10 @@
   transition: background-color var(--duree-instantanee) ease-out;
 }
 
-.ajout-playlist__choix:hover {
-  background-color: var(--couleur-surface-variante);
+@media (hover: hover) {
+  .ajout-playlist__choix:hover {
+    background-color: var(--couleur-surface-variante);
+  }
 }
 
 .ajout-playlist__visuel {

@@ -27,8 +27,10 @@
   transition: background-color var(--duree-instantanee) ease-out;
 }
 
-.ligne-morceau__principal:hover {
-  background-color: var(--couleur-surface);
+@media (hover: hover) {
+  .ligne-morceau__principal:hover {
+    background-color: var(--couleur-surface);
+  }
 }
 
 .ligne-morceau__numero {

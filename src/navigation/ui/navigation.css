@@ -35,9 +35,11 @@
   transition: background-color var(--duree-instantanee) ease-out;
 }
 
-.navigation-principale__lien:hover {
-  text-decoration: none;
-  color: var(--couleur-encre);
+@media (hover: hover) {
+  .navigation-principale__lien:hover {
+    text-decoration: none;
+    color: var(--couleur-encre);
+  }
 }
 
 .navigation-principale__lien[aria-current="page"] {
@@ -160,9 +162,14 @@
   }
 
   .navigation-principale__playlist:hover {
-    background-color: var(--couleur-surface-variante);
-    color: var(--couleur-encre);
     text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .navigation-principale__playlist:hover {
+      background-color: var(--couleur-surface-variante);
+      color: var(--couleur-encre);
+    }
   }
 
   .navigation-principale__playlist[aria-current="page"] {
