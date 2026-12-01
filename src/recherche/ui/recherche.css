@@ -1,0 +1,38 @@
+.champ-recherche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  max-width: var(--largeur-lecture-max);
+  margin-bottom: var(--espace-8);
+}
+
+.champ-recherche__zone {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  min-height: var(--taille-tactile);
+  padding: 0 var(--espace-1) 0 var(--espace-3);
+  border: 1px solid var(--couleur-contour-fort);
+  border-radius: var(--rayon-moyen);
+  background-color: var(--couleur-surface-variante);
+  color: var(--couleur-encre-secondaire);
+}
+
+.champ-recherche__zone:focus-within {
+  border-color: var(--couleur-matcha);
+  color: var(--couleur-encre);
+}
+
+.champ-recherche__saisie {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--taille-tactile);
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--couleur-encre);
+}
+
+.champ-recherche__saisie::-webkit-search-cancel-button {
+  display: none;
+}

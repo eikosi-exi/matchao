@@ -1,13 +1,8 @@
-// Service worker de la version web installable.
-// Au build, la liste de tous les fichiers de l'application et la version du cache
-// sont injectées à la place des marqueurs ci-dessous (voir vite.config.ts).
-// Les requêtes vers le catalogue et les flux audio ne sont jamais mises en cache.
 const CACHE = 'matchao-__CACHE_VERSION__';
 const PRECACHE = __PRECACHE_FILES__;
 const INDEX = new URL('./index.html', self.location).href;
 
 self.addEventListener('install', (event) => {
-  // Tout est enregistré dès l'installation : l'app fonctionne ensuite sans serveur.
   event.waitUntil(
     caches
       .open(CACHE)
@@ -30,8 +25,6 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-
-  // Pages : réseau d'abord (pour recevoir les mises à jour), sinon la version enregistrée.
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -46,8 +39,6 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-
-  // Fichiers de l'app : version enregistrée d'abord, réseau en secours.
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then(
       (cached) =>

@@ -1,0 +1,105 @@
+:root {
+  color-scheme: dark;
+
+  --couleur-fond: #0a0d0b;
+  --couleur-surface: #111712;
+  --couleur-surface-variante: #1a221c;
+  --couleur-contour: #243027;
+  --couleur-contour-fort: #3b4b3f;
+  --couleur-encre-secondaire: #98a594;
+  --couleur-encre: #edf3e9;
+  --couleur-papier: #0a0d0b;
+  --couleur-erreur: #f2b8b5;
+  --couleur-matcha: #9cc56b;
+  --couleur-matcha-doux: #c7e2a3;
+  --couleur-sur-matcha: #0d1409;
+  --couleur-voile: rgb(0 0 0 / 0.7);
+
+  --couleur-genre-lofi: #3e5a2b;
+  --couleur-genre-electro: #1f4a3a;
+  --couleur-genre-hiphop: #4a4d1b;
+  --couleur-genre-pop: #2f5a33;
+  --couleur-genre-rnb: #5a4520;
+  --couleur-genre-house: #1e5236;
+  --couleur-genre-techno: #26331d;
+  --couleur-genre-rock: #4f4418;
+  --couleur-genre-jazz: #34482c;
+  --couleur-genre-ambient: #1d4446;
+  --couleur-genre-trap: #3a4718;
+  --couleur-genre-latin: #5a5016;
+  --couleur-genre-alternative: #2f3d30;
+  --couleur-genre-dnb: #1a4524;
+  --couleur-genre-classique: #44503a;
+  --couleur-genre-acoustique: #46552c;
+
+  --police-interface: "Archivo", system-ui, sans-serif;
+  --police-donnees: "JetBrains Mono", ui-monospace, monospace;
+
+  --espace-1: 0.25rem;
+  --espace-2: 0.5rem;
+  --espace-3: 0.75rem;
+  --espace-4: 1rem;
+  --espace-6: 1.5rem;
+  --espace-8: 2rem;
+  --espace-12: 3rem;
+
+  --rayon-petit: 4px;
+  --rayon-moyen: 6px;
+  --rayon-carte: 8px;
+  --rayon-feuille: 12px;
+
+  --duree-instantanee: 100ms;
+  --duree-courte: 150ms;
+  --duree-standard: 250ms;
+  --duree-longue: 350ms;
+  --courbe-emphase: cubic-bezier(0.2, 0, 0, 1);
+  --courbe-entree: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --courbe-sortie: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+  --marge-ecran: 1rem;
+  --colonnes-grille: 2;
+  --largeur-lecture-max: 40rem;
+  --largeur-contenu-max: 75rem;
+  --taille-tactile: 3rem;
+  --taille-icone-texte: 1.25rem;
+  --taille-icone-barre: 1.5rem;
+  --taille-icone-grande: 2.5rem;
+  --taille-couverture-petite: 3rem;
+  --taille-visuel-collection: 13.75rem;
+  --largeur-carte-etagere: 10rem;
+
+  --securite-haut: env(safe-area-inset-top, 0);
+  --securite-bas: env(safe-area-inset-bottom, 0);
+  --largeur-navigation: 0rem;
+  --hauteur-barre-basse: 4rem;
+  --hauteur-lecteur: 4rem;
+  --decalage-lecteur: 0rem;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --marge-ecran: 1.5rem;
+    --colonnes-grille: 3;
+    --largeur-navigation: 5.5rem;
+    --hauteur-barre-basse: 0rem;
+    --hauteur-lecteur: 5.5rem;
+    --largeur-carte-etagere: 11rem;
+  }
+}
+
+@media (min-width: 840px) {
+  :root {
+    --marge-ecran: 2rem;
+    --colonnes-grille: 4;
+    --largeur-navigation: 16rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree-instantanee: 0ms;
+    --duree-courte: 0ms;
+    --duree-standard: 0ms;
+    --duree-longue: 0ms;
+  }
+}

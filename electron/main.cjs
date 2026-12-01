@@ -1,4 +1,3 @@
-// Application de bureau (macOS) : enveloppe Electron durcie autour du build web.
 const { app, BrowserWindow, net, protocol, session, shell } = require('electron');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -10,8 +9,6 @@ const ORIGIN = `${SCHEME}://matchao`;
 protocol.registerSchemesAsPrivileged([
   { scheme: SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } },
 ]);
-
-// Une seule instance de l'application.
 if (!app.requestSingleInstanceLock()) app.quit();
 
 function serveApp() {
@@ -19,7 +16,6 @@ function serveApp() {
     const { pathname } = new URL(request.url);
     const relative = decodeURIComponent(pathname === '/' ? '/index.html' : pathname);
     const filePath = path.normalize(path.join(DIST, relative));
-    // Empêche toute sortie du dossier de l'application (path traversal).
     if (filePath !== DIST && !filePath.startsWith(DIST + path.sep)) {
       return new Response('Not found', { status: 404 });
     }
@@ -28,10 +24,8 @@ function serveApp() {
 }
 
 function hardenSession() {
-  // Aucune permission sensible (caméra, micro, géolocalisation, notifications…).
   session.defaultSession.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
   session.defaultSession.setPermissionCheckHandler(() => false);
-  // Pas de téléchargements silencieux.
   session.defaultSession.on('will-download', (event) => event.preventDefault());
 }
 
@@ -59,8 +53,6 @@ function createWindow() {
   });
 
   win.once('ready-to-show', () => win.show());
-
-  // Toute navigation hors de l'application est bloquée ; les liens https s'ouvrent dans le navigateur.
   win.webContents.on('will-navigate', (event, url) => {
     if (!url.startsWith(ORIGIN)) event.preventDefault();
   });

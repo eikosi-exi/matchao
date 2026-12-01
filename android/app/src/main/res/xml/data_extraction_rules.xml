@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Les données de l'app ne quittent jamais l'appareil (ni sauvegarde cloud, ni transfert). -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="root" />

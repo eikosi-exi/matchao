@@ -1,0 +1,113 @@
+.confidentialite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  max-width: var(--largeur-lecture-max);
+  margin-top: var(--espace-12);
+  padding: var(--espace-6);
+  border: 1px solid var(--couleur-contour);
+  border-radius: var(--rayon-carte);
+  background-color: var(--couleur-surface);
+}
+
+.confidentialite__titre {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+}
+
+.confidentialite__titre .icone {
+  color: var(--couleur-matcha);
+}
+
+.confidentialite__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  padding-left: var(--espace-4);
+  list-style: disc;
+}
+
+.confidentialite__liste ::marker {
+  color: var(--couleur-matcha);
+}
+
+.confidentialite__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+
+.formulaire-renommage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  width: 100%;
+  max-width: var(--largeur-lecture-max);
+  text-align: left;
+}
+
+.formulaire-renommage__actions {
+  display: flex;
+  gap: var(--espace-2);
+}
+
+.ajout-playlist__morceau {
+  margin-bottom: var(--espace-4);
+}
+
+.ajout-playlist__creation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  margin-bottom: var(--espace-4);
+}
+
+.ajout-playlist__ligne {
+  display: flex;
+  gap: var(--espace-2);
+}
+
+.ajout-playlist__liste {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.ajout-playlist__choix {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  width: 100%;
+  min-height: var(--taille-tactile);
+  padding: var(--espace-2);
+  text-align: left;
+  border-radius: var(--rayon-moyen);
+  transition: background-color var(--duree-instantanee) ease-out;
+}
+
+.ajout-playlist__choix:hover {
+  background-color: var(--couleur-surface-variante);
+}
+
+.ajout-playlist__visuel {
+  width: var(--taille-couverture-petite);
+  height: var(--taille-couverture-petite);
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--rayon-petit);
+}
+
+.ajout-playlist__textes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ajout-playlist__present {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-1);
+}
