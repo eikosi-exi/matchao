@@ -1,55 +1,30 @@
-import { useEffect } from 'react';
-import { AddToPlaylistSheet, Toasts } from './components/AddToPlaylist';
-import { Sidebar, TabBar } from './components/Navigation';
-import { NowPlaying, PlayerBar } from './components/Player';
-import { onSaveError } from './lib/library';
-import { useCurrentTrack } from './lib/player';
-import { useRoute, type Route } from './lib/router';
-import { toast } from './lib/ui';
-import { ArtistPage } from './pages/Artist';
-import { GenrePage } from './pages/Genre';
-import { HomePage } from './pages/Home';
-import { LibraryPage } from './pages/Library';
-import { NotFoundPage } from './pages/NotFound';
-import { PlaylistPage } from './pages/Playlist';
-import { SearchPage } from './pages/Search';
+import { RouterProvider, createHashRouter, type RouteObject } from "react-router";
+import { Squelette } from "./commun/ui/Squelette";
+import { Coquille } from "./Coquille";
+import { MOTIFS_ROUTES } from "./routes";
 
-function Page({ route }: { route: Route }) {
-  switch (route.name) {
-    case 'home':
-      return <HomePage />;
-    case 'search':
-      return <SearchPage query={route.query} />;
-    case 'artist':
-      return <ArtistPage key={route.id} id={route.id} />;
-    case 'genre':
-      return <GenrePage key={route.slug} slug={route.slug} />;
-    case 'library':
-      return <LibraryPage />;
-    case 'playlist':
-      return <PlaylistPage key={route.id} id={route.id} edit={route.edit} />;
-    default:
-      return <NotFoundPage />;
-  }
-}
+const ROUTES: RouteObject[] = [
+  {
+    path: MOTIFS_ROUTES.accueil,
+    Component: Coquille,
+    HydrateFallback: Squelette,
+    children: [
+      { index: true, lazy: async () => ({ Component: (await import("./accueil/ui/AccueilPage")).AccueilPage }) },
+      { path: MOTIFS_ROUTES.recherche, lazy: async () => ({ Component: (await import("./recherche/ui/RecherchePage")).RecherchePage }) },
+      { path: MOTIFS_ROUTES.artiste, lazy: async () => ({ Component: (await import("./artiste/ui/ArtistePage")).ArtistePage }) },
+      { path: MOTIFS_ROUTES.mix, lazy: async () => ({ Component: (await import("./mix/ui/MixPage")).MixPage }) },
+      {
+        path: MOTIFS_ROUTES.bibliotheque,
+        lazy: async () => ({ Component: (await import("./bibliotheque/ui/BibliothequePage")).BibliothequePage }),
+      },
+      { path: MOTIFS_ROUTES.playlist, lazy: async () => ({ Component: (await import("./bibliotheque/ui/PlaylistPage")).PlaylistPage }) },
+      { path: "*", lazy: async () => ({ Component: (await import("./introuvable/ui/IntrouvablePage")).IntrouvablePage }) },
+    ],
+  },
+];
 
-export default function App() {
-  const route = useRoute();
-  const hasTrack = useCurrentTrack() !== null;
+export const creerRouteur = () => createHashRouter(ROUTES);
 
-  useEffect(() => onSaveError(toast), []);
+type AppProps = Readonly<{ routeur: ReturnType<typeof creerRouteur> }>;
 
-  return (
-    <div className={`app${hasTrack ? ' has-player' : ''}`}>
-      <Sidebar route={route} />
-      <main className="main" id="main">
-        <Page route={route} />
-      </main>
-      <PlayerBar />
-      <TabBar route={route} />
-      <NowPlaying />
-      <AddToPlaylistSheet />
-      <Toasts />
-    </div>
-  );
-}
+export const App = ({ routeur }: AppProps) => <RouterProvider router={routeur} />;

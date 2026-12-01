@@ -1,23 +1,31 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import App from './App';
-import './styles.css';
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { App, creerRouteur } from "./App";
+import { ConteneurProvider } from "./commun/di/ConteneurContexte";
+import { creerConteneurDependances } from "./commun/di/conteneur-dependances";
+import { enregistrerServiceWorker, marquerApplicationBureau } from "./commun/plateforme/plateforme";
+import "./styles/tokens.css";
+import "./styles/typographie.css";
+import "./styles/global.css";
+import "./styles/composants.css";
+import "./styles/etats.css";
 
-// Application de bureau : laisse la place aux boutons de fenêtre macOS.
-if (location.protocol === 'app:') document.documentElement.classList.add('is-desktop');
+export class RacineAbsenteError extends Error {
+  constructor() {
+    super("Élément racine #root introuvable");
+    this.name = "RacineAbsenteError";
+  }
+}
 
-createRoot(document.getElementById('root')!).render(
+const racine = document.getElementById("root");
+if (racine === null) throw new RacineAbsenteError();
+
+marquerApplicationBureau(window);
+createRoot(racine).render(
   <StrictMode>
-    <App />
+    <ConteneurProvider conteneur={creerConteneurDependances(window)}>
+      <App routeur={creerRouteur()} />
+    </ConteneurProvider>
   </StrictMode>,
 );
-
-// Service worker : uniquement pour la version web installable (PWA), pas dans les apps natives.
-const isNativeShell = 'Capacitor' in window || location.protocol === 'app:';
-if (import.meta.env.PROD && 'serviceWorker' in navigator && window.isSecureContext && !isNativeShell) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
-      /* hors ligne non disponible, l'app fonctionne quand même */
-    });
-  });
-}
+enregistrerServiceWorker(window, import.meta.env.PROD);

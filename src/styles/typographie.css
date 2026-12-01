@@ -1,0 +1,96 @@
+@font-face {
+  font-family: "Archivo";
+  src: url("/polices/archivo-variable.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/polices/jetbrains-mono-variable.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+body {
+  font-family: var(--police-interface);
+  color: var(--couleur-encre);
+  background-color: var(--couleur-fond);
+  font-size: 1rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.texte-display {
+  font-family: var(--police-interface);
+  font-size: 2rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.texte-titre {
+  font-family: var(--police-interface);
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.texte-sous-titre {
+  font-family: var(--police-interface);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+
+.texte-corps {
+  font-family: var(--police-interface);
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  font-weight: 400;
+}
+
+.texte-legende {
+  font-family: var(--police-interface);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.texte-bouton {
+  font-family: var(--police-interface);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.texte-donnee {
+  font-family: var(--police-donnees);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+.texte-etiquette {
+  font-family: var(--police-donnees);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.texte-secondaire {
+  color: var(--couleur-encre-secondaire);
+}
+
+.texte-accent {
+  color: var(--couleur-matcha);
+}
+
+:focus-visible {
+  outline: 2px solid var(--couleur-encre);
+  outline-offset: 2px;
+}

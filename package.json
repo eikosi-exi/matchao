@@ -7,33 +7,57 @@
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b",
-    "icons": "node scripts/generate-icons.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "verifier-commentaires": "node scripts/verifier-commentaires.mjs src",
+    "test": "vitest run",
+    "test:couverture": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run lint && npm run verifier-commentaires && npm run test",
+    "icones": "node scripts/generer-icones.mjs",
+    "captures": "playwright test --config playwright.captures.config.ts",
     "cap:sync": "npm run build && cap sync",
     "android": "npm run cap:sync && cap open android",
     "ios": "npm run cap:sync && cap open ios",
-    "desktop": "npm run build && electron .",
-    "desktop:mac": "npm run build && electron-builder --mac"
+    "bureau": "npm run build && electron .",
+    "bureau:mac": "npm run build && electron-builder --mac"
   },
   "dependencies": {
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-router": "7.18.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@capacitor/android": "8.6.3",
     "@capacitor/cli": "8.6.3",
     "@capacitor/core": "8.6.3",
     "@capacitor/ios": "8.6.3",
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.65.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "6.10.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.13",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "5.2.0",
+    "@vitest/coverage-v8": "3.2.7",
     "electron": "45.5.0",
     "electron-builder": "26.18.0",
+    "eslint": "9.39.5",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.14.0",
+    "jsdom": "26.1.0",
     "sharp": "0.35.5",
     "typescript": "5.9.3",
-    "vite": "7.3.8"
+    "typescript-eslint": "8.74.0",
+    "vite": "7.3.8",
+    "vite-plugin-svgr": "5.2.0",
+    "vitest": "3.2.7"
   },
   "build": {
     "appId": "app.matchao.desktop",
@@ -65,5 +89,8 @@
       "grantFileProtocolExtraPrivileges": false
     }
   },
-  "author": "matchao"
+  "author": "matchao",
+  "engines": {
+    "node": ">=20"
+  }
 }

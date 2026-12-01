@@ -1,0 +1,103 @@
+.dialogue {
+  max-width: 100vw;
+  max-height: 100dvh;
+  padding: 0;
+  border: 1px solid var(--couleur-contour);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-encre);
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity var(--duree-standard) var(--courbe-entree),
+    transform var(--duree-standard) var(--courbe-entree),
+    overlay var(--duree-standard) allow-discrete,
+    display var(--duree-standard) allow-discrete;
+}
+
+.dialogue[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .dialogue[open] {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+.dialogue::backdrop {
+  background-color: var(--couleur-voile);
+}
+
+.dialogue__contenu {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  padding: var(--espace-4) var(--espace-4) calc(var(--espace-4) + var(--securite-bas));
+}
+
+.dialogue__en-tete {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-4);
+}
+
+.dialogue__titre {
+  flex: 1;
+  min-width: 0;
+}
+
+.dialogue__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espace-2);
+}
+
+.dialogue--feuille {
+  inset: auto 0 0;
+  width: 100%;
+  max-height: 85dvh;
+  margin: 0;
+  border-width: 1px 0 0;
+  border-radius: var(--rayon-feuille) var(--rayon-feuille) 0 0;
+}
+
+.dialogue--centre {
+  width: min(28rem, calc(100vw - 2 * var(--marge-ecran)));
+  border-radius: var(--rayon-feuille);
+}
+
+.dialogue--plein-ecran {
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  border: 0;
+  background-color: var(--couleur-fond);
+}
+
+.dialogue--plein-ecran .dialogue__contenu {
+  height: 100%;
+  padding-top: calc(var(--espace-4) + var(--securite-haut));
+  overflow-y: auto;
+}
+
+.dialogue--plein-ecran .dialogue__en-tete {
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 600px) {
+  .dialogue--feuille {
+    inset: 0;
+    width: min(28rem, calc(100vw - 2 * var(--marge-ecran)));
+    max-height: min(38rem, 85dvh);
+    margin: auto;
+    border-width: 1px;
+    border-radius: var(--rayon-feuille);
+  }
+}

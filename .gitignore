@@ -32,6 +32,9 @@ xcuserdata/
 .vscode/
 .idea/
 coverage/
+playwright-report/
+test-results/
+blob-report/
 tmp/
 *.log
 
