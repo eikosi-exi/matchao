@@ -11,9 +11,14 @@
   transition: background-color var(--duree-instantanee) ease-out;
 }
 
-.carte:hover,
 .carte:focus-within {
   background-color: var(--couleur-surface-variante);
+}
+
+@media (hover: hover) {
+  .carte:hover {
+    background-color: var(--couleur-surface-variante);
+  }
 }
 
 .carte__lien {
@@ -124,8 +129,10 @@
   color: var(--couleur-sur-matcha);
 }
 
-.bouton--principal:hover:not(:disabled) {
-  background-color: var(--couleur-matcha-doux);
+@media (hover: hover) {
+  .bouton--principal:hover:not(:disabled) {
+    background-color: var(--couleur-matcha-doux);
+  }
 }
 
 .bouton--secondaire {
@@ -133,8 +140,10 @@
   color: var(--couleur-encre);
 }
 
-.bouton--secondaire:hover:not(:disabled) {
-  background-color: var(--couleur-surface-variante);
+@media (hover: hover) {
+  .bouton--secondaire:hover:not(:disabled) {
+    background-color: var(--couleur-surface-variante);
+  }
 }
 
 .bouton--danger {
@@ -142,8 +151,10 @@
   color: var(--couleur-erreur);
 }
 
-.bouton--danger:hover {
-  background-color: var(--couleur-surface-variante);
+@media (hover: hover) {
+  .bouton--danger:hover {
+    background-color: var(--couleur-surface-variante);
+  }
 }
 
 .bouton-icone {
@@ -157,9 +168,11 @@
   transition: background-color var(--duree-instantanee) ease-out;
 }
 
-.bouton-icone:hover {
-  background-color: var(--couleur-surface-variante);
-  color: var(--couleur-encre);
+@media (hover: hover) {
+  .bouton-icone:hover {
+    background-color: var(--couleur-surface-variante);
+    color: var(--couleur-encre);
+  }
 }
 
 .bouton-icone.est-actif {

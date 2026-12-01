@@ -76,16 +76,20 @@
   color: var(--couleur-sur-matcha);
 }
 
-.bouton-lecture--principal:hover {
-  background-color: var(--couleur-matcha-doux);
+@media (hover: hover) {
+  .bouton-lecture--principal:hover {
+    background-color: var(--couleur-matcha-doux);
+  }
 }
 
 .bouton-lecture--discret {
   color: var(--couleur-encre);
 }
 
-.bouton-lecture--discret:hover {
-  background-color: var(--couleur-surface);
+@media (hover: hover) {
+  .bouton-lecture--discret:hover {
+    background-color: var(--couleur-surface);
+  }
 }
 
 .bouton-lecture--grande {

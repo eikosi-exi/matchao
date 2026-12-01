@@ -41,6 +41,15 @@ describe("CatalogueRepositoryAudius", () => {
     expect(artistes[0]?.nom).toBe("Kyoto Beats");
   });
 
+  it("rechercherArtistes_compteSansMorceau_estIgnore", async () => {
+    const vide = AudiusFixtures.unArtisteBrut({ id: "a2", name: "Compte vide", track_count: 0 });
+    const requeter = vi.fn<Requeter>().mockResolvedValue(reponseJson({ data: [vide, AudiusFixtures.unArtisteBrut()] }));
+
+    const artistes = await creerRepository(requeter).rechercherArtistes("kyoto", signal());
+
+    expect(artistes.map((artiste) => artiste.id)).toEqual(["a1"]);
+  });
+
   it("rechercherArtistes_rechercheVide_aucuneRequete", async () => {
     const requeter = vi.fn<Requeter>();
 
